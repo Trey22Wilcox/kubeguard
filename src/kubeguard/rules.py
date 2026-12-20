@@ -16,3 +16,27 @@ def check_single_replica(file, doc):
             )
         ]
     return []
+
+def check_readiness_probe(file, doc):
+    if doc.get("kind") != "Deployment":
+        return []
+    containers = (
+        doc.get("spec", {})
+        .get("template", {})
+        .get("spec", {})
+        .get("containers", [])
+    )
+    findings = []
+    for container in containers:
+        if "readinessProbe" not in container:
+            findings.append(
+                Finding(
+                    rule_id="REL002",
+                    severity="medium",
+                    resource=doc.get("metadata", {}).get("name", "unknown"),
+                    file=file,
+                    message=f"Container '{container.get('name', 'unknown')}' has no readiness probe. "
+                    "If it receives traffic, add one; if it's a worker or sidecar, this can be ignored.",
+                )
+            )
+    return findings

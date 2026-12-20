@@ -1,5 +1,5 @@
 from src.kubeguard.loader import load_all
-from src.kubeguard.rules import check_single_replica
+from src.kubeguard.rules import check_single_replica, check_readiness_probe
 
 
 def run_rule(rule, path):
@@ -10,14 +10,22 @@ def run_rule(rule, path):
         findings.extend(rule(file, doc))
     return findings
 
-
 def test_single_replica_flags_bad_manifest():
     findings = run_rule(check_single_replica, "tests/fixtures/bad-single-replica.yaml")
     assert len(findings) == 1
     assert findings[0].rule_id == "REL001"
     assert findings[0].resource == "web"
 
-
 def test_single_replica_passes_good_manifest():
     findings = run_rule(check_single_replica, "tests/fixtures/good-two-replicas.yaml")
+    assert findings == []
+
+def test_readiness_probe_flags_missing_probe():
+    findings = run_rule(check_readiness_probe, "tests/fixtures/bad-no-readiness-probe.yaml")
+    assert len(findings) == 1
+    assert findings[0].rule_id == "REL002"
+
+
+def test_readiness_probe_passes_when_present():
+    findings = run_rule(check_readiness_probe, "tests/fixtures/good-readiness-probe.yaml")
     assert findings == []
