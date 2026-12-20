@@ -29,3 +29,17 @@ def test_readiness_probe_flags_missing_probe():
 def test_readiness_probe_passes_when_present():
     findings = run_rule(check_readiness_probe, "tests/fixtures/good-readiness-probe.yaml")
     assert findings == []
+
+def test_single_replica_flags_missing_replicas_field():
+    findings = run_rule(check_single_replica, "tests/fixtures/bad-missing-replica-field.yaml")
+    assert len(findings) == 1
+    assert findings[0].rule_id == "REL001"
+
+def test_readiness_probe_flags_only_container_missing_probe():
+    findings = run_rule(check_readiness_probe, "tests/fixtures/bad-two-containers-one-missing-probe.yaml")
+    assert len(findings) == 1
+    assert "worker" in findings[0].message
+
+def test_rules_ignore_non_deployment_resources():
+    assert run_rule(check_single_replica, "tests/fixtures/service-only.yaml") == []
+    assert run_rule(check_readiness_probe, "tests/fixtures/service-only.yaml") == []
