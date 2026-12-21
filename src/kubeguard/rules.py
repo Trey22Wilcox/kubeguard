@@ -40,3 +40,29 @@ def check_readiness_probe(file, doc):
                 )
             )
     return findings
+
+def check_resource_limits(file, doc):
+    if doc.get("kind") != "Deployment":
+        return []
+    containers = (
+        doc.get("spec", {})
+        .get("template", {})
+        .get("spec", {})
+        .get("containers", [])
+    )
+    findings = []
+    for container in containers:
+        limits = (container.get("resources") or {}).get("limits") or {}
+        missing = [r for r in ("cpu", "memory") if r not in limits]
+        if missing:
+            findings.append(
+                Finding(
+                    rule_id="REL003",
+                    severity="medium",
+                    resource=doc.get("metadata", {}).get("name", "unknown"),
+                    file=file,
+                    message=f"Container '{container.get('name', 'unknown')}' has no {' or '.join(missing)} limit; "
+                            "one container can starve others on the node",
+                )
+            )
+    return findings

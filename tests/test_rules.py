@@ -1,5 +1,5 @@
 from src.kubeguard.loader import load_all
-from src.kubeguard.rules import check_single_replica, check_readiness_probe
+from src.kubeguard.rules import check_single_replica, check_readiness_probe, check_resource_limits
 
 
 def run_rule(rule, path):
@@ -43,3 +43,13 @@ def test_readiness_probe_flags_only_container_missing_probe():
 def test_rules_ignore_non_deployment_resources():
     assert run_rule(check_single_replica, "tests/fixtures/service-only.yaml") == []
     assert run_rule(check_readiness_probe, "tests/fixtures/service-only.yaml") == []
+
+def test_resource_limits_flags_missing_limits():
+    findings = run_rule(check_resource_limits, "tests/fixtures/bad-no-resource-limits.yaml")
+    assert len(findings) == 1
+    assert findings[0].rule_id == "REL003"
+
+
+def test_resource_limits_passes_when_set():
+    findings = run_rule(check_resource_limits, "tests/fixtures/good-resource-limits.yaml")
+    assert findings == []
