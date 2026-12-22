@@ -66,3 +66,5 @@ def check_resource_limits(file, doc):
                 )
             )
     return findings
+
+ALL_RULES = [check_single_replica, check_readiness_probe, check_resource_limits]

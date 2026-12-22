@@ -9,6 +9,8 @@ def load_docs(path):
 
 def find_yaml_files(root):
     root = Path(root)
+    if not root.exists():
+        raise FileNotFoundError(f"Path does not exist: {root}")
     if root.is_file():
         return [root]
     return sorted(list(root.rglob("*.yaml")) + list(root.rglob("*.yml")))
