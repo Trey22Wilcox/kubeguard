@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: kubeguard
+Version: 0.1.0
+Summary: Policy-as-code checker for Kubernetes manifests
+Requires-Python: >=3.10
+Requires-Dist: pyyaml>=6
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

@@ -1,6 +1,6 @@
 import json
 
-from src.kubeguard.cli import main
+from kubeguard.cli import main
 
 
 def test_cli_exits_1_when_findings_meet_threshold():

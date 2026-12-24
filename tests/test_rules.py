@@ -1,5 +1,5 @@
-from src.kubeguard.loader import load_all
-from src.kubeguard.rules import check_single_replica, check_readiness_probe, check_resource_limits
+from kubeguard.loader import load_all
+from kubeguard.rules import check_single_replica, check_readiness_probe, check_resource_limits
 
 
 def run_rule(rule, path):

@@ -1,7 +1,7 @@
 import pytest
 
-from src.kubeguard.loader import load_all
-from src.kubeguard.scanner import scan
+from kubeguard.loader import load_all
+from kubeguard.scanner import scan
 
 
 def test_scan_reports_unparseable_yaml_as_finding():
