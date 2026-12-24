@@ -32,7 +32,7 @@ def check_readiness_probe(file, doc):
             findings.append(
                 Finding(
                     rule_id="REL002",
-                    severity="medium",
+                    severity="low",
                     resource=doc.get("metadata", {}).get("name", "unknown"),
                     file=file,
                     message=f"Container '{container.get('name', 'unknown')}' has no readiness probe. "
